@@ -1,93 +1,19 @@
 
-// ==========================================
-// HZ MODS - SISTEMA DE INSCRICOES
-// ==========================================
-
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("application-form");
   const message = document.getElementById("form-message");
   const submitButton = form.querySelector('button[type="submit"]');
   const queueList = document.getElementById("queue-list");
 
-  // ==========================================
-  // VERIFICAR CONEXAO
-  // ==========================================
-
-  if (!window.supabase || !window.supabase.createClient) {
-    message.textContent = "Erro ao carregar o sistema. Atualize a página.";
+  if (!window.supabase || typeof supabaseClient === "undefined") {
+    message.textContent = "Erro ao carregar o sistema.";
     return;
   }
-
-  if (typeof supabaseClient === "undefined") {
-    message.textContent = "Erro na configuração do sistema.";
-    return;
-  }
-
-  // ==========================================
-  // MENSAGENS
-  // ==========================================
 
   function showMessage(text, success = false) {
     message.textContent = text;
     message.style.color = success ? "#35d07f" : "#ed202b";
   }
-
-  // ==========================================
-  // CARREGAR FILA PUBLICA
-  // ==========================================
-
-  async function loadQueue() {
-    queueList.innerHTML = "<p>Carregando fila...</p>";
-
-    const { data, error } = await supabaseClient
-      .from("public_queue")
-      .select("candidate_name, status, created_at")
-      .order("created_at", { ascending: true });
-
-    if (error) {
-      queueList.innerHTML =
-        '<p class="queue-empty">Não foi possível carregar a fila.</p>';
-
-      console.error("Erro na fila:", error);
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      queueList.innerHTML = `
-        <p class="queue-empty">
-          Nenhum candidato na fila no momento.
-        </p>
-      `;
-      return;
-    }
-
-    queueList.innerHTML = data.map((candidate, index) => {
-      const status = candidate.status === "procedimento"
-        ? "EM ANDAMENTO"
-        : "AGUARDANDO";
-
-      const statusClass = candidate.status === "procedimento"
-        ? "in-progress"
-        : "waiting";
-
-      return `
-        <div class="queue-item">
-          <div class="queue-position">#${index + 1}</div>
-
-          <div class="queue-candidate">
-            <strong>${escapeHTML(candidate.candidate_name)}</strong>
-            <span class="queue-status ${statusClass}">
-              ${status}
-            </span>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  // ==========================================
-  // PROTEGER NOMES EXIBIDOS
-  // ==========================================
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -99,9 +25,43 @@ document.addEventListener("DOMContentLoaded", () => {
     })[char]);
   }
 
-  // ==========================================
-  // ENVIAR INSCRICAO
-  // ==========================================
+  async function loadQueue() {
+    queueList.innerHTML = "<p>Carregando fila...</p>";
+
+    const { data, error } = await supabaseClient
+      .from("public_queue")
+      .select("candidate_name, status, created_at")
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      console.error("ERRO AO CARREGAR FILA:", error);
+      queueList.innerHTML =
+        '<p class="queue-empty">Erro ao carregar a fila. Atualize a página.</p>';
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      queueList.innerHTML =
+        '<p class="queue-empty">Nenhum candidato na fila no momento.</p>';
+      return;
+    }
+
+    queueList.innerHTML = data.map((candidate, index) => {
+      const andamento = candidate.status === "procedimento";
+      const status = andamento ? "EM ANDAMENTO" : "AGUARDANDO";
+      const classe = andamento ? "in-progress" : "waiting";
+
+      return `
+        <div class="queue-item">
+          <div class="queue-position">#${index + 1}</div>
+          <div class="queue-candidate">
+            <strong>${escapeHTML(candidate.candidate_name)}</strong>
+            <span class="queue-status ${classe}">${status}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -109,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!form.reportValidity()) return;
 
     const originalText = submitButton.textContent;
-
     submitButton.disabled = true;
     submitButton.textContent = "ENVIANDO...";
     showMessage("Enviando sua inscrição...");
@@ -134,11 +93,17 @@ document.addEventListener("DOMContentLoaded", () => {
         .insert([application]);
 
       if (error) {
-        console.error("Erro ao enviar inscrição:", error);
+        console.error("ERRO NA INSCRIÇÃO:", error);
 
-        showMessage(
-          "Não foi possível enviar. Confira os dados e tente novamente."
-        );
+        if (error.code === "23505") {
+          showMessage(
+            "Este número de WhatsApp já possui uma inscrição cadastrada."
+          );
+        } else {
+          showMessage(
+            "Não foi possível enviar sua inscrição. Tente novamente."
+          );
+        }
         return;
       }
 
@@ -152,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await loadQueue();
 
     } catch (error) {
-      console.error(error);
+      console.error("ERRO:", error);
       showMessage("Erro de conexão. Tente novamente.");
 
     } finally {
@@ -160,10 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
       submitButton.textContent = originalText;
     }
   });
-
-  // ==========================================
-  // ATUALIZACAO EM TEMPO REAL
-  // ==========================================
 
   loadQueue();
 
@@ -176,9 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
         schema: "public",
         table: "public_queue"
       },
-      () => {
-        loadQueue();
-      }
+      () => loadQueue()
     )
     .subscribe();
 });
