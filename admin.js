@@ -218,7 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
         button.type = "button";
 
         button.addEventListener("click", async () => {
-  alert("CLIQUE DETECTADO! O JAVASCRIPT ESTÁ FUNCIONANDO.");
 
   button.disabled = true;
           button.textContent = "CARREGANDO...";
