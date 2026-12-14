@@ -4,70 +4,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#090909">
   <title>HZ Mods | Processo Seletivo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="topbar">
-    <a href="#" class="logo"><span>HZ</span> MODS</a>
-    <a href="#inscricao" class="header-button">INSCREVER-SE</a>
-  </header>
+<header class="topbar">
+  <a href="#" class="logo"><span>HZ</span> MODS</a>
+  <a href="#inscricao" class="header-button">INSCREVER-SE</a>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="tag">PROCESSO SELETIVO OFICIAL</span>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tag">PROCESSO SELETIVO OFICIAL</span>
+      <h1>FAÇA PARTE DA<br><span>EQUIPE HZ MODS</span></h1>
 
-        <h1>FAÇA PARTE DA<br><span>EQUIPE HZ MODS</span></h1>
-
-        <p>
-          Estamos selecionando novos administradores para nossa equipe.
-          Mostre suas qualidades e tenha a oportunidade de crescer junto
-          com a HZ Mods.
-        </p>
-
-        <a href="#inscricao" class="primary-button">
-          QUERO ME INSCREVER <span>→</span>
-        </a>
-
-        <div class="hero-info">
-          <div><strong>HZ MODS</strong><small>SELEÇÃO OFICIAL</small></div>
-          <div><strong>2026</strong><small>NOVAS OPORTUNIDADES</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about">
-      <span class="section-tag">SOBRE A SELEÇÃO</span>
-      <h2>UMA NOVA OPORTUNIDADE<br>PARA <span>VOCÊ.</span></h2>
       <p>
-        Seleção de membros para vagas de administradores no grupo HZ Mods,
-        possibilitando futuramente ganhos de recompensas e lucrando
-        juntamente com a equipe.
-      </p>
-    </section>
-
-    <section class="application" id="inscricao">
-      <span class="section-tag">FAÇA PARTE DA EQUIPE</span>
-      <h2>SUA <span>INSCRIÇÃO</span></h2>
-      <p class="form-description">
-        Preencha seus dados com atenção para participar do processo seletivo.
+        Estamos selecionando novos administradores para nossa equipe.
+        Mostre suas qualidades e tenha a oportunidade de crescer junto
+        com a HZ Mods.
       </p>
 
-      <div class="form-placeholder">
-        <div class="form-icon">!</div>
-        <h3>FORMULÁRIO EM CONSTRUÇÃO</h3>
-        <p>Estamos preparando o sistema de inscrições da HZ Mods.</p>
+      <a href="#inscricao" class="primary-button">
+        QUERO ME INSCREVER <span>→</span>
+      </a>
+
+      <div class="hero-info">
+        <div><strong>HZ MODS</strong><small>SELEÇÃO OFICIAL</small></div>
+        <div><strong>2026</strong><small>NOVAS OPORTUNIDADES</small></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>
-    <a href="#" class="logo"><span>HZ</span> MODS</a>
-    <p>© 2026 HZ Mods. Todos os direitos reservados.</p>
-  </footer>
+  <section class="about">
+    <span class="section-tag">SOBRE A SELEÇÃO</span>
+    <h2>UMA NOVA OPORTUNIDADE<br>PARA <span>VOCÊ.</span></h2>
+    <p>
+      Seleção de membros para vagas de administradores no grupo HZ Mods,
+      possibilitando futuramente ganhos de recompensas e lucrando
+      juntamente com a equipe.
+    </p>
+  </section>
+
+  <section class="application" id="inscricao">
+    <span class="section-tag">FAÇA PARTE DA EQUIPE</span>
+    <h2>SUA <span>INSCRIÇÃO</span></h2>
+    <p class="form-description">
+      Preencha seus dados com atenção para participar da seleção.
+    </p>
+
+    <form id="application-form" class="form-placeholder">
+
+      <div class="form-group">
+        <label for="first_name">Primeiro nome</label>
+        <input id="first_name" name="first_name" type="text"
+          maxlength="40" required placeholder="Seu primeiro nome">
+      </div>
+
+      <div class="form-group">
+        <label for="second_name">Segundo nome</label>
+        <input id="second_name" name="second_name" type="text"
+          maxlength="40" required placeholder="Seu segundo nome">
+      </div>
+
+      <div class="form-group">
+        <label for="age">Idade</label>
+        <input id="age" name="age" type="number"
+          min="13" max="100" required placeholder="Sua idade">
+      </div>
+
+      <div class="form-group">
+        <label for="sex">Sexo</label>
+        <select id="sex" name="sex" required>
+          <option value="">Selecione</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Feminino">Feminino</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp com DDD</label>
+        <input id="whatsapp" name="whatsapp" type="tel"
+          maxlength="20" required placeholder="Ex.: 11999999999">
+      </div>
+
+      <div class="form-group">
+        <label for="motivation">Por que deseja ser administrador da HZ Mods?</label>
+        <textarea id="motivation" name="motivation"
+          rows="4" maxlength="1500" required
+          placeholder="Conte um pouco sobre sua motivação..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="qualities">Quais são suas principais qualidades?</label>
+        <textarea id="qualities" name="qualities"
+          rows="4" maxlength="1500" required
+          placeholder="Fale sobre suas qualidades..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="call_availability">Tem disponibilidade para participar de chamadas?</label>
+        <select id="call_availability" name="call_availability" required>
+          <option value="">Selecione</option>
+          <option value="true">Sim</option>
+          <option value="false">Não</option>
+        </select>
+      </div>
+
+      <p class="privacy-note">
+        Seus dados serão utilizados pela equipe HZ Mods para avaliar
+        sua inscrição e não serão exibidos na fila pública.
+      </p>
+
+      <button type="submit" class="primary-button submit-button">
+        ENVIAR MINHA INSCRIÇÃO
+      </button>
+
+      <p id="form-message" role="status"></p>
+    </form>
+  </section>
+
+  <section class="about queue-section">
+    <span class="section-tag">ACOMPANHE A SELEÇÃO</span>
+    <h2>FILA DE <span>INSCRIÇÕES</span></h2>
+    <p>Consulte os candidatos que estão aguardando avaliação.</p>
+    <div id="queue-list">
+      <p>Carregando fila...</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="#" class="logo"><span>HZ</span> MODS</a>
+  <p>© 2026 HZ Mods. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 
 </body>
 </html>
