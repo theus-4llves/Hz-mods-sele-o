@@ -33,15 +33,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // CARREGAR QUANTIDADE DA FILA
+  // CARREGAR FILA PUBLICA
   // ==========================================
 
   async function loadQueue() {
-    queueList.innerHTML = "<p>Carregando inscrições...</p>";
+    queueList.innerHTML = "<p>Carregando fila...</p>";
 
     const { data, error } = await supabaseClient
       .from("public_queue")
-      .select("created_at");
+      .select("candidate_name, status, created_at")
+      .order("created_at", { ascending: true });
 
     if (error) {
       queueList.innerHTML =
@@ -51,17 +52,51 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const total = data.length;
+    if (!data || data.length === 0) {
+      queueList.innerHTML = `
+        <p class="queue-empty">
+          Nenhum candidato na fila no momento.
+        </p>
+      `;
+      return;
+    }
 
-    queueList.innerHTML = `
-      <div class="queue-item">
-        <strong>Inscrições aguardando</strong>
-        <span>${total} candidato(s)</span>
-      </div>
-      <p class="queue-empty">
-        Os dados pessoais dos candidatos são privados.
-      </p>
-    `;
+    queueList.innerHTML = data.map((candidate, index) => {
+      const status = candidate.status === "procedimento"
+        ? "EM ANDAMENTO"
+        : "AGUARDANDO";
+
+      const statusClass = candidate.status === "procedimento"
+        ? "in-progress"
+        : "waiting";
+
+      return `
+        <div class="queue-item">
+          <div class="queue-position">#${index + 1}</div>
+
+          <div class="queue-candidate">
+            <strong>${escapeHTML(candidate.candidate_name)}</strong>
+            <span class="queue-status ${statusClass}">
+              ${status}
+            </span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // ==========================================
+  // PROTEGER NOMES EXIBIDOS
+  // ==========================================
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
   }
 
   // ==========================================
@@ -100,6 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (error) {
         console.error("Erro ao enviar inscrição:", error);
+
         showMessage(
           "Não foi possível enviar. Confira os dados e tente novamente."
         );
@@ -118,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.error(error);
       showMessage("Erro de conexão. Tente novamente.");
+
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = originalText;
@@ -145,4 +182,3 @@ document.addEventListener("DOMContentLoaded", () => {
     )
     .subscribe();
 });
-      
