@@ -5,52 +5,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-  <title>HZ Mods | Processo Seletivo</title>
+  <meta name="description" content="Processo seletivo oficial HZ Mods. Faça parte da nossa equipe.">
+  <title>HZ MODS | Processo Seletivo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
   <a href="#" class="logo"><span>HZ</span> MODS</a>
-  <a href="#inscricao" class="header-button">INSCREVER-SE</a>
+  <a href="admin.html" class="header-button">PAINEL ADM ↗</a>
 </header>
 
 <main>
+
   <section class="hero">
     <div class="hero-content">
-      <span class="tag">PROCESSO SELETIVO OFICIAL</span>
-      <h1>FAÇA PARTE DA<br><span>EQUIPE HZ MODS</span></h1>
+      <span class="tag">● PROCESSO SELETIVO OFICIAL</span>
+
+      <h1>
+        SUA JORNADA<br>
+        <span>COMEÇA AQUI.</span>
+      </h1>
 
       <p>
-        Estamos selecionando novos administradores para nossa equipe.
-        Mostre suas qualidades e tenha a oportunidade de crescer junto
-        com a HZ Mods.
+        Estamos procurando pessoas comprometidas, responsáveis
+        e determinadas para fazer parte da equipe HZ Mods.
+        Mostre seu potencial e venha crescer com a gente.
       </p>
 
-      <a href="#inscricao" class="primary-button">
-        QUERO ME INSCREVER <span>→</span>
-      </a>
+      <button type="button" id="start-application" class="primary-button">
+        FAÇA PARTE DA EQUIPE <span>→</span>
+      </button>
 
       <div class="hero-info">
-        <div><strong>HZ MODS</strong><small>SELEÇÃO OFICIAL</small></div>
-        <div><strong>2026</strong><small>NOVAS OPORTUNIDADES</small></div>
+        <div>
+          <strong>HZ MODS</strong>
+          <small>SELEÇÃO OFICIAL</small>
+        </div>
+        <div>
+          <strong>2026</strong>
+          <small>NOVAS OPORTUNIDADES</small>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="about">
     <span class="section-tag">SOBRE A SELEÇÃO</span>
-    <h2>UMA NOVA OPORTUNIDADE<br>PARA <span>VOCÊ.</span></h2>
+    <h2>SEU POTENCIAL PODE<br>IR <span>MAIS LONGE.</span></h2>
+
     <p>
-      Seleção de membros para vagas de administradores no grupo HZ Mods,
-      possibilitando futuramente ganhos de recompensas e lucrando
-      juntamente com a equipe.
+      Uma oportunidade para quem deseja assumir responsabilidades,
+      contribuir com a comunidade e crescer junto com a equipe HZ Mods.
     </p>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <span>01</span>
+        <h3>FAÇA PARTE DA EQUIPE</h3>
+        <p>Tenha a oportunidade de integrar a administração HZ Mods.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span>02</span>
+        <h3>CRESÇA COM A COMUNIDADE</h3>
+        <p>Participe das atividades e ajude a desenvolver nossa comunidade.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span>03</span>
+        <h3>MOSTRE SEU POTENCIAL</h3>
+        <p>Apresente suas qualidades e demonstre seu comprometimento.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="application" id="inscricao">
-    <span class="section-tag">FAÇA PARTE DA EQUIPE</span>
+  <section class="application" id="inscricao" hidden>
+    <span class="section-tag">PROCESSO SELETIVO HZ MODS</span>
     <h2>SUA <span>INSCRIÇÃO</span></h2>
+
     <p class="form-description">
       Preencha seus dados com atenção para participar da seleção.
     </p>
@@ -131,20 +164,35 @@
     <span class="section-tag">ACOMPANHE A SELEÇÃO</span>
     <h2>FILA DE <span>INSCRIÇÕES</span></h2>
     <p>Consulte os candidatos que estão aguardando avaliação.</p>
+
     <div id="queue-list">
       <p>Carregando fila...</p>
     </div>
   </section>
+
 </main>
 
 <footer>
   <a href="#" class="logo"><span>HZ</span> MODS</a>
-  <p>© 2026 HZ Mods. Todos os direitos reservados.</p>
+  <p>HZ MODS © 2026 • TODOS OS DIREITOS RESERVADOS</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+
+<script>
+  const startButton = document.getElementById("start-application");
+  const applicationSection = document.getElementById("inscricao");
+
+  startButton.addEventListener("click", () => {
+    applicationSection.hidden = false;
+    applicationSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+</script>
 
 </body>
 </html>
