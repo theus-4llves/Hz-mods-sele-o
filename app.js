@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (error) {
       console.error("ERRO AO CARREGAR FILA:", error);
       queueList.innerHTML =
-        '<p class="queue-empty">Erro ao carregar a fila. Atualize a página.</p>';
+        '<p class="queue-empty">Não foi possível carregar a fila.</p>';
       return;
     }
 
@@ -48,15 +48,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     queueList.innerHTML = data.map((candidate, index) => {
       const andamento = candidate.status === "procedimento";
-      const status = andamento ? "EM ANDAMENTO" : "AGUARDANDO";
-      const classe = andamento ? "in-progress" : "waiting";
 
       return `
         <div class="queue-item">
           <div class="queue-position">#${index + 1}</div>
           <div class="queue-candidate">
             <strong>${escapeHTML(candidate.candidate_name)}</strong>
-            <span class="queue-status ${classe}">${status}</span>
+            <span class="queue-status ${andamento ? "in-progress" : "waiting"}">
+              ${andamento ? "EM ANDAMENTO" : "AGUARDANDO"}
+            </span>
           </div>
         </div>
       `;
@@ -71,39 +71,47 @@ document.addEventListener("DOMContentLoaded", () => {
     const originalText = submitButton.textContent;
     submitButton.disabled = true;
     submitButton.textContent = "ENVIANDO...";
-    showMessage("Enviando sua inscrição...");
+    showMessage("Verificando sua inscrição...");
 
     const formData = new FormData(form);
 
     const application = {
-      first_name: formData.get("first_name").trim(),
-      second_name: formData.get("second_name").trim(),
-      age: Number(formData.get("age")),
-      sex: formData.get("sex"),
-      whatsapp: formData.get("whatsapp").trim(),
-      motivation: formData.get("motivation").trim(),
-      qualities: formData.get("qualities").trim(),
-      call_availability:
+      p_first_name: formData.get("first_name").trim(),
+      p_second_name: formData.get("second_name").trim(),
+      p_age: Number(formData.get("age")),
+      p_sex: formData.get("sex"),
+      p_whatsapp: formData.get("whatsapp").trim(),
+      p_motivation: formData.get("motivation").trim(),
+      p_qualities: formData.get("qualities").trim(),
+      p_call_availability:
         formData.get("call_availability") === "true"
     };
 
     try {
-      const { error } = await supabaseClient
-        .from("applications")
-        .insert([application]);
+      const { data, error } = await supabaseClient.rpc(
+        "submit_hz_application",
+        application
+      );
 
       if (error) {
         console.error("ERRO NA INSCRIÇÃO:", error);
+        showMessage("Não foi possível processar sua inscrição. Tente novamente.");
+        return;
+      }
 
-        if (error.code === "23505") {
-          showMessage(
-            "Este número de WhatsApp já possui uma inscrição cadastrada."
-          );
-        } else {
-          showMessage(
-            "Não foi possível enviar sua inscrição. Tente novamente."
-          );
-        }
+      const messages = {
+        aguardando: "Você já possui uma inscrição aguardando avaliação.",
+        procedimento: "Sua inscrição já está em andamento.",
+        aprovado: "Seu número já possui uma inscrição aprovada.",
+        reprovado: "Você foi reprovado. Não é possível realizar uma nova inscrição.",
+        duplicado: "Este número já possui uma inscrição cadastrada.",
+        invalido: "Informe um número de WhatsApp válido."
+      };
+
+      if (data !== "sucesso") {
+        showMessage(
+          messages[data] || "Não foi possível realizar sua inscrição."
+        );
         return;
       }
 
