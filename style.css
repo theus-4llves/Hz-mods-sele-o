@@ -352,3 +352,232 @@ footer p {
     text-align: center;
   }
 }
+
+/* ==========================================
+   HZ MODS - PAINEL ADMINISTRATIVO
+========================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+#login-section,
+#dashboard-section {
+  width: min(100% - 30px, 1100px);
+  margin: 35px auto;
+}
+
+#login-section {
+  max-width: 430px;
+  padding: 30px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 16px;
+}
+
+#login-section h1,
+#dashboard-section h1 {
+  color: #fff;
+  text-align: center;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#login-form input,
+.admin-notes {
+  width: 100%;
+  padding: 14px;
+  color: #fff;
+  background: #0d0d0d;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+#login-form input:focus,
+.admin-notes:focus {
+  border-color: #e00000;
+}
+
+#login-form button,
+.analyze-button,
+.primary-action,
+.danger-action,
+.whatsapp-action,
+#refresh-button,
+#logout-button {
+  padding: 13px 17px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#login-form button,
+.primary-action,
+.analyze-button {
+  background: #d90000;
+}
+
+.danger-action {
+  background: #292929;
+  border: 1px solid #e00000;
+}
+
+.whatsapp-action {
+  background: #168c50;
+}
+
+#refresh-button {
+  background: #292929;
+}
+
+#logout-button {
+  background: #8e0000;
+}
+
+#login-form button:hover,
+.analyze-button:hover,
+.primary-action:hover,
+.danger-action:hover,
+.whatsapp-action:hover,
+#refresh-button:hover,
+#logout-button:hover {
+  filter: brightness(1.2);
+}
+
+#login-message {
+  text-align: center;
+  font-size: 14px;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 15px 0;
+}
+
+.admin-tabs button,
+[data-status] {
+  padding: 12px 16px;
+  color: #ccc;
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-status].active {
+  color: white;
+  background: #b90000;
+  border-color: #ed0000;
+}
+
+.application-card {
+  margin: 12px 0;
+  padding: 18px;
+  background: #151515;
+  border: 1px solid #303030;
+  border-left: 3px solid #df0000;
+  border-radius: 12px;
+}
+
+.application-card h3 {
+  color: white;
+  margin-top: 0;
+}
+
+.application-card p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.analyze-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#candidate-details {
+  margin-top: 25px;
+  padding: 22px;
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 14px;
+}
+
+#candidate-details h2 {
+  color: #fff;
+  border-bottom: 1px solid #333;
+  padding-bottom: 14px;
+}
+
+.detail-group {
+  margin: 17px 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-group strong {
+  color: #ed2929;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.detail-group p {
+  color: #ddd;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.notes-label {
+  display: block;
+  color: white;
+  margin: 22px 0 10px;
+  font-weight: bold;
+}
+
+.admin-notes {
+  min-height: 110px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+#candidate-details button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.loading-message,
+.empty-message {
+  color: #aaa;
+  text-align: center;
+  padding: 25px;
+}
+
+.error-message {
+  color: #ff5555;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #login-section,
+  #dashboard-section {
+    margin: 20px auto;
+  }
+
+  #login-section {
+    padding: 22px;
+  }
+
+  #candidate-details {
+    padding: 16px;
+  }
+}
